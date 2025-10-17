@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Song Splitter - Separate Vocals & Instruments</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Song Splitter</h1>
+            <p>Split songs into vocals, instruments, and more</p>
+        </header>
+
+        <main>
+            <div class="upload-section">
+                <div class="dropzone" id="dropzone">
+                    <input type="file" id="fileInput" accept="audio/*" hidden>
+                    <div class="dropzone-content">
+                        <img src="upload-icon.svg" alt="Upload" class="upload-icon">
+                        <p>Drop your audio file here or click to browse</p>
+                        <p class="file-info" id="fileInfo"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="options-section">
+                <h2>Separation Options</h2>
+                <div class="options-grid">
+                    <div class="option">
+                        <label for="modelSelect">Model:</label>
+                        <select id="modelSelect">
+                            <option value="spleeter">Spleeter (Faster)</option>
+                            <option value="demucs">Demucs (Better Quality)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="option">
+                        <label for="stemsSelect">Number of Stems:</label>
+                        <select id="stemsSelect">
+                            <option value="5">5 Stems (Vocals, Drums, Bass, Piano, Other)</option>
+                            <option value="4">4 Stems (Vocals, Drums, Bass, Other)</option>
+                            <option value="2">2 Stems (Vocals, Accompaniment)</option>
+                        </select>
+                    </div>
+
+                    <div class="option">
+                        <label>
+                            <input type="checkbox" id="createClip">
+                            Create 20s Test Clip
+                        </label>
+                    </div>
+                </div>
+
+                <button id="startButton" class="primary-button" disabled>Start Separation</button>
+            </div>
+
+            <div class="progress-section" hidden>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <p class="status" id="status">Processing...</p>
+            </div>
+
+            <div class="results-section" hidden>
+                <h2>Separated Stems</h2>
+                <div class="stems-grid" id="stemsGrid">
+                    <!-- Stems will be added here dynamically -->
+                </div>
+                <button id="downloadAll" class="secondary-button">Download All Stems (ZIP)</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

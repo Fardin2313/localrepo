@@ -1,0 +1,11 @@
+# Core dependencies for audio processing
+spleeter==2.3.0  # 5-stems separation (vocals, drums, bass, piano, other)
+pydub==0.25.1    # Audio file handling and trimming
+soundfile==0.12.1  # WAV file support
+
+# Web interface dependencies
+flask==2.3.3
+werkzeug==2.3.7
+
+# Optional (better separation, heavier): demucs
+# demucs==4.0    # 6-source separation (vocals, bass, drums, guitar, piano, other)
